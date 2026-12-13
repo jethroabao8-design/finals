@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 400" role="img" aria-label="Checklist with a timer illustration">
+  <rect x="40" y="30" width="280" height="340" rx="18" fill="#150C2E" stroke="#6A35FF" stroke-opacity=".5" stroke-width="3"/>
+  <rect x="40" y="30" width="280" height="64" rx="18" fill="#4B1FD6"/>
+  <rect x="40" y="70" width="280" height="24" fill="#4B1FD6"/>
+  <text x="70" y="72" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#fff">Today</text>
+  <g stroke="#6A35FF" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="68" y="122" width="30" height="30" rx="7" fill="#6A35FF"/>
+    <path d="M75 137l6 6 11-13" stroke="#fff"/>
+    <rect x="68" y="182" width="30" height="30" rx="7" fill="#6A35FF"/>
+    <path d="M75 197l6 6 11-13" stroke="#fff"/>
+    <rect x="68" y="242" width="30" height="30" rx="7"/>
+    <rect x="68" y="302" width="30" height="30" rx="7"/>
+  </g>
+  <g fill="#3A2A7A"><rect x="116" y="130" width="170" height="14" rx="7"/><rect x="116" y="190" width="140" height="14" rx="7"/></g>
+  <g fill="#5B4AA8"><rect x="116" y="250" width="180" height="14" rx="7"/><rect x="116" y="310" width="120" height="14" rx="7"/></g>
+  <circle cx="352" cy="270" r="92" fill="#150C2E" stroke="#6A35FF" stroke-width="8"/>
+  <circle cx="352" cy="270" r="74" fill="#241552"/>
+  <path d="M352 270V214" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
+  <path d="M352 270l36 22" stroke="#6A35FF" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="352" cy="270" r="9" fill="#fff"/>
+  <rect x="336" y="160" width="32" height="14" rx="5" fill="#fff"/>
+  <path d="M352 196a74 74 0 0 1 64 37" stroke="#F5E642" stroke-width="10" fill="none" stroke-linecap="round"/>
+</svg>

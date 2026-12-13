@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="FocusDesk – a simple productivity tool for tasks, schedules and focus time.">
+  <title>Log in | FocusDesk</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="login">
+<header>
+  <nav class="navbar navbar-expand-xl site-nav">
+    <div class="container-fluid px-xl-4">
+      <a class="navbar-brand" href="index.html">FocusDesk</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav ms-auto align-items-xl-center">
+          <li class="nav-item"><a class="nav-link" href="index.html" data-i18n="home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="dashboard.html" data-i18n="dashboard">Dashboard</a></li>
+          <li class="nav-item"><a class="nav-link" href="tasks.html" data-i18n="tasks">Tasks</a></li>
+          <li class="nav-item"><a class="nav-link" href="calendar.html" data-i18n="calendar">Calendar</a></li>
+          <li class="nav-item"><a class="nav-link" href="schedule.html" data-i18n="schedule">Schedule</a></li>
+          <li class="nav-item"><a class="nav-link" href="notes.html" data-i18n="notes">Notes</a></li>
+          <li class="nav-item"><a class="nav-link" href="meetings.html" data-i18n="meetings">Meetings</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html" data-i18n="about">About Us</a></li>
+          <li class="nav-item ms-xl-2 mt-2 mt-xl-0"><button type="button" id="bellBtn" class="btn btn-sm btn-outline-light" title="Deadline reminders">&#128276; Alerts</button></li>
+          <li class="nav-item ms-xl-2 mt-2 mt-xl-0"><button type="button" id="themeBtn" class="btn btn-sm btn-outline-light" aria-pressed="false">&#9790; Dark</button></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+</header>
+<main>
+<div class="page-head"><div class="container"><h1 class="mb-2">Welcome</h1><p>Log in or create an account to personalise FocusDesk.</p></div></div>
+<div class="container pb-5">
+<div class="row justify-content-center"><div class="col-md-8 col-lg-5">
+  <section class="panel" id="authBox">
+    <div id="authIn" class="text-center d-none">
+      <div class="avatar avatar-lg mx-auto mb-3" id="authAvatar">?</div>
+      <h2 class="fs-4 mb-1" id="authName"></h2><p class="text-muted mx-auto" id="authEmail"></p>
+      <a href="index.html" class="btn btn-main me-2">Go to home</a><button type="button" id="authLogout" class="btn btn-ghost">Log out</button>
+    </div>
+    <div id="authOut">
+      <ul class="nav nav-pills auth-tabs mb-4" id="authTabs" role="tablist">
+        <li class="nav-item" role="presentation"><button class="nav-link active" id="tabLogin" data-bs-toggle="pill" data-bs-target="#paneLogin" type="button" role="tab" aria-controls="paneLogin" aria-selected="true">Log in</button></li>
+        <li class="nav-item" role="presentation"><button class="nav-link" id="tabReg" data-bs-toggle="pill" data-bs-target="#paneReg" type="button" role="tab" aria-controls="paneReg" aria-selected="false">Register</button></li>
+      </ul>
+      <div id="authMsg" class="alert d-none" role="alert"></div>
+      <div class="d-grid gap-2 social-row">
+        <button type="button" class="btn social-btn" data-provider="google"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#4285F4" d="M23.52 12.27c0-.85-.08-1.67-.22-2.45H12v4.64h6.46a5.52 5.52 0 0 1-2.4 3.62v3h3.88c2.27-2.09 3.58-5.17 3.58-8.81z"/><path fill="#34A853" d="M12 24c3.24 0 5.96-1.07 7.94-2.91l-3.88-3c-1.07.72-2.45 1.15-4.06 1.15-3.12 0-5.77-2.11-6.71-4.94H1.28v3.09A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.29 14.3A7.2 7.2 0 0 1 4.91 12c0-.8.14-1.57.38-2.3V6.61H1.28a12 12 0 0 0 0 10.78l4.01-3.09z"/><path fill="#EA4335" d="M12 4.75c1.76 0 3.34.61 4.58 1.8l3.43-3.43C17.95 1.19 15.23 0 12 0A12 12 0 0 0 1.28 6.61l4.01 3.09C6.23 6.86 8.88 4.75 12 4.75z"/></svg><span>Continue with Google</span></button>
+        <button type="button" class="btn social-btn" data-provider="apple"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M16.37 12.63c-.03-2.64 2.16-3.9 2.26-3.96-1.23-1.8-3.15-2.05-3.83-2.08-1.63-.16-3.18.96-4.01.96-.83 0-2.1-.94-3.45-.91-1.78.03-3.41 1.03-4.33 2.62-1.85 3.2-.47 7.94 1.32 10.54.88 1.27 1.93 2.7 3.3 2.65 1.32-.05 1.82-.86 3.42-.86 1.6 0 2.05.86 3.45.83 1.43-.03 2.33-1.29 3.2-2.57 1.01-1.48 1.43-2.91 1.45-2.98-.03-.01-2.78-1.07-2.8-4.24zM13.74 4.85c.73-.88 1.22-2.11 1.09-3.33-1.05.04-2.32.7-3.07 1.58-.67.78-1.26 2.03-1.1 3.23 1.17.09 2.35-.6 3.08-1.48z"/></svg><span>Continue with Apple</span></button>
+      </div>
+      <div class="divider-or" role="separator"><span>or use your email or phone number</span></div>
+      <div class="tab-content">
+        <div class="tab-pane fade show active" id="paneLogin" role="tabpanel" aria-labelledby="tabLogin">
+          <form id="loginForm" class="row g-3 needs-validation" novalidate>
+            <div class="col-12"><div class="method-toggle" role="group" aria-label="Log in with" data-for="lContact"><button type="button" class="active" data-method="email" aria-pressed="true">Email</button><button type="button" data-method="phone" aria-pressed="false">Phone number</button></div></div>
+            <div class="col-12"><label for="lContact" class="form-label" id="lContactLbl">Email</label><input type="email" id="lContact" class="form-control" autocomplete="email" placeholder="you@example.com" required><div class="invalid-feedback">Please enter a valid email.</div></div>
+            <div class="col-12"><div class="d-flex justify-content-between align-items-baseline"><label for="lPass" class="form-label">Password</label><a href="#" id="forgotLink" class="small">Forgot password?</a></div>
+              <div class="pw-wrap"><input type="password" id="lPass" class="form-control" autocomplete="current-password" required><button type="button" class="pw-toggle" aria-label="Show password" aria-pressed="false"><svg class="eye" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="eye-off" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.9 17.9A10.9 10.9 0 0 1 12 19C5 19 1 12 1 12a18.5 18.5 0 0 1 5.1-5.9M9.9 5.1A10.4 10.4 0 0 1 12 5c7 0 11 7 11 7a18.6 18.6 0 0 1-2.2 3.2M1 1l22 22"/><path d="M14.1 14.1a3 3 0 1 1-4.2-4.2"/></svg></button><div class="invalid-feedback">Please enter your password.</div></div></div>
+            <div class="col-12"><button type="submit" class="btn btn-main w-100">Log in</button></div>
+          </form>
+        </div>
+        <div class="tab-pane fade" id="paneReg" role="tabpanel" aria-labelledby="tabReg">
+          <form id="regForm" class="row g-3 needs-validation" novalidate>
+            <div class="col-12"><label for="rName" class="form-label">Name</label><input type="text" id="rName" class="form-control" autocomplete="name" required><div class="invalid-feedback">Please enter your name.</div></div>
+            <div class="col-12"><div class="method-toggle" role="group" aria-label="Register with" data-for="rContact"><button type="button" class="active" data-method="email" aria-pressed="true">Email</button><button type="button" data-method="phone" aria-pressed="false">Phone number</button></div></div>
+            <div class="col-12"><label for="rContact" class="form-label" id="rContactLbl">Email</label><input type="email" id="rContact" class="form-control" autocomplete="email" placeholder="you@example.com" required><div class="invalid-feedback">Please enter a valid email.</div></div>
+            <div class="col-md-6"><label for="rPass" class="form-label">Password</label><div class="pw-wrap"><input type="password" id="rPass" class="form-control" minlength="6" autocomplete="new-password" required><button type="button" class="pw-toggle" aria-label="Show password" aria-pressed="false"><svg class="eye" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="eye-off" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.9 17.9A10.9 10.9 0 0 1 12 19C5 19 1 12 1 12a18.5 18.5 0 0 1 5.1-5.9M9.9 5.1A10.4 10.4 0 0 1 12 5c7 0 11 7 11 7a18.6 18.6 0 0 1-2.2 3.2M1 1l22 22"/><path d="M14.1 14.1a3 3 0 1 1-4.2-4.2"/></svg></button><div class="invalid-feedback">At least 6 characters.</div></div></div>
+            <div class="col-md-6"><label for="rPass2" class="form-label">Confirm password</label><div class="pw-wrap"><input type="password" id="rPass2" class="form-control" autocomplete="new-password" required><button type="button" class="pw-toggle" aria-label="Show password" aria-pressed="false"><svg class="eye" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="eye-off" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.9 17.9A10.9 10.9 0 0 1 12 19C5 19 1 12 1 12a18.5 18.5 0 0 1 5.1-5.9M9.9 5.1A10.4 10.4 0 0 1 12 5c7 0 11 7 11 7a18.6 18.6 0 0 1-2.2 3.2M1 1l22 22"/><path d="M14.1 14.1a3 3 0 1 1-4.2-4.2"/></svg></button><div class="invalid-feedback">Passwords must match.</div></div></div>
+            <div class="col-12"><button type="submit" class="btn btn-main w-100">Create account</button></div>
+          </form>
+        </div>
+      </div>
+      <p class="small text-muted mt-3 mb-0">Accounts are stored only in this browser. This is a demo, so do not reuse an important password.</p>
+    </div>
+  </section>
+</div></div>
+</div>
+
+<div class="modal fade" id="socialModal" tabindex="-1" aria-labelledby="socialTitle" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+    <div class="modal-header"><h2 class="modal-title fs-4" id="socialTitle">Continue with Google</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+    <form id="socialForm" novalidate>
+      <div class="modal-body">
+        <div id="socialMsg" class="alert alert-danger d-none" role="alert"></div>
+        <label for="sEmail" class="form-label" id="sEmailLbl">Gmail address</label>
+        <input type="email" id="sEmail" class="form-control" autocomplete="email" required>
+        <div class="invalid-feedback" id="sEmailFb">Please enter a valid Gmail address.</div>
+        <p class="small text-muted mt-3 mb-0">Demo only: a static website cannot connect to Google or Apple, so no password is asked and nothing leaves your browser.</p>
+      </div>
+      <div class="modal-footer"><button type="button" class="btn btn-ghost btn-sm" data-bs-dismiss="modal">Cancel</button><button type="submit" class="btn btn-main btn-sm">Continue</button></div>
+    </form>
+  </div></div>
+</div>
+
+<div class="modal fade" id="forgotModal" tabindex="-1" aria-labelledby="forgotTitle" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+    <div class="modal-header"><h2 class="modal-title fs-4" id="forgotTitle">Reset your password</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+    <div class="modal-body">
+      <div id="fpMsg" class="alert d-none" role="alert"></div>
+      <form id="fpForm1" novalidate>
+        <p class="small text-muted">Enter the email or phone number you registered with and we will generate a reset code.</p>
+        <div class="method-toggle" role="group" aria-label="Find my account by" data-for="fContact"><button type="button" class="active" data-method="email" aria-pressed="true">Email</button><button type="button" data-method="phone" aria-pressed="false">Phone number</button></div>
+        <label for="fContact" class="form-label" id="fContactLbl">Email</label><input type="email" id="fContact" class="form-control" autocomplete="email" placeholder="you@example.com" required><div class="invalid-feedback">Please enter a valid email.</div>
+        <button type="submit" class="btn btn-main w-100 mt-3">Send reset code</button>
+      </form>
+      <form id="fpForm2" class="d-none" novalidate>
+        <div id="fpCode" class="alert alert-info" role="status"></div>
+        <label for="fCode" class="form-label">6-digit code</label>
+        <input type="text" id="fCode" class="form-control mb-3" inputmode="numeric" maxlength="6" autocomplete="one-time-code" required><div class="invalid-feedback">Enter the 6-digit code.</div>
+        <label for="fPass" class="form-label">New password</label>
+        <div class="pw-wrap"><input type="password" id="fPass" class="form-control" minlength="6" autocomplete="new-password" required><button type="button" class="pw-toggle" aria-label="Show password" aria-pressed="false"><svg class="eye" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="eye-off" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.9 17.9A10.9 10.9 0 0 1 12 19C5 19 1 12 1 12a18.5 18.5 0 0 1 5.1-5.9M9.9 5.1A10.4 10.4 0 0 1 12 5c7 0 11 7 11 7a18.6 18.6 0 0 1-2.2 3.2M1 1l22 22"/><path d="M14.1 14.1a3 3 0 1 1-4.2-4.2"/></svg></button><div class="invalid-feedback">At least 6 characters.</div></div>
+        <label for="fPass2" class="form-label mt-3">Confirm new password</label>
+        <div class="pw-wrap"><input type="password" id="fPass2" class="form-control" autocomplete="new-password" required><button type="button" class="pw-toggle" aria-label="Show password" aria-pressed="false"><svg class="eye" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="eye-off" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.9 17.9A10.9 10.9 0 0 1 12 19C5 19 1 12 1 12a18.5 18.5 0 0 1 5.1-5.9M9.9 5.1A10.4 10.4 0 0 1 12 5c7 0 11 7 11 7a18.6 18.6 0 0 1-2.2 3.2M1 1l22 22"/><path d="M14.1 14.1a3 3 0 1 1-4.2-4.2"/></svg></button><div class="invalid-feedback">Passwords must match.</div></div>
+        <button type="submit" class="btn btn-main w-100 mt-3">Reset password</button>
+        <button type="button" id="fpBack" class="btn btn-link btn-sm w-100 mt-1">Use a different email or phone</button>
+      </form>
+    </div>
+  </div></div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+      <div class="d-flex flex-wrap align-items-center gap-4">
+        <div class="dropdown">
+          <button id="langBtn" class="btn btn-link text-white text-decoration-none fw-bold p-0 dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">English</button>
+          <ul class="dropdown-menu">
+            <li><button type="button" class="dropdown-item active" data-lang="en">English</button></li>
+            <li><button type="button" class="dropdown-item" data-lang="fil">Filipino</button></li>
+          </ul>
+        </div>
+        <a href="#" class="small" data-bs-toggle="modal" data-bs-target="#termsModal" data-i18n="terms">Terms of Use</a>
+        <a href="#" class="small" data-bs-toggle="modal" data-bs-target="#privacyModal" data-i18n="privacy">Privacy Policy</a>
+      </div>
+      <p class="small mb-0">Copyright &copy; 2026 FocusDesk. All Rights Reserved.</p>
+    </div>
+  </div>
+</footer>
+<div class="modal fade" id="termsModal" tabindex="-1" aria-labelledby="termsTitle" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable"><div class="modal-content">
+    <div class="modal-header"><h2 class="modal-title fs-4" id="termsTitle">Terms of Use</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+    <div class="modal-body"><p>FocusDesk is a student project provided for learning and personal productivity use.</p><p>Tasks you add are saved only in your own browser. We do not guarantee that they will be kept if you clear your browser data.</p><p>By using this site you agree to use it responsibly and not to misuse its content.</p></div>
+    <div class="modal-footer"><button type="button" class="btn btn-main btn-sm" data-bs-dismiss="modal">I understand</button></div>
+  </div></div>
+</div>
+<div class="modal fade" id="privacyModal" tabindex="-1" aria-labelledby="privacyTitle" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable"><div class="modal-content">
+    <div class="modal-header"><h2 class="modal-title fs-4" id="privacyTitle">Privacy Policy</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+    <div class="modal-body"><p>FocusDesk does not send your tasks to any server. They stay in your browser's local storage.</p><p>Messages sent through the contact form are not stored or transmitted anywhere in this demo.</p><p>We do not use tracking or advertising cookies.</p></div>
+    <div class="modal-footer"><button type="button" class="btn btn-main btn-sm" data-bs-dismiss="modal">Close</button></div>
+  </div></div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="js/features.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
